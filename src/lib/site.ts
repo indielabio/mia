@@ -21,7 +21,7 @@ export const site = {
       'https://www.psychologytoday.com/us/therapists/mia-dessesaure-bronx-ny/1612306',
     zocdoc: 'https://www.zocdoc.com/practice/mia-dessesaure-therapy-148918',
     linkedin: 'https://www.linkedin.com/in/mia-dessesaure-lcsw-89a3b358/',
-    amazonBook: 'https://www.amazon.com/s?k=Stop+Losing+Yourself+in+Love+Mia+Dessesaure',
+    amazonBook: 'https://www.amazon.com/Stop-Losing-Yourself-Love-Relationship/dp/B0HPZRPHP7',
   },
   navLinks: [
     { id: 'about', label: 'About', href: '#about' },
@@ -97,22 +97,21 @@ export const site = {
       category: 'Author Page',
       title: 'Amazon Monograph',
       description: 'Explore "Stop Losing Yourself in Love", reader reviews, and published work.',
-      href: 'https://www.amazon.com/s?k=Stop+Losing+Yourself+in+Love+Mia+Dessesaure',
+      href: 'https://www.amazon.com/Stop-Losing-Yourself-Love-Relationship/dp/B0HPZRPHP7',
     },
   ],
   book: {
-    eyebrow: 'Featured Monograph & Published Work',
+    eyebrow: 'Featured Workbook & Published Guide',
     title: 'Stop Losing Yourself in Love',
-    subtitle: 'A Journey to Wholeness, Boundaries, and Self-Discovery',
-    quote:
-      '“A revelatory guide to dismantling the quiet erosion of selfhood that so often accompanies passionate romantic partnership.”',
+    subtitle: 'The Relationship Recovery & Self-Trust Toolkit',
+    quote: '“You can love deeply without losing yourself.”',
     summary:
-      'In her published work, Mia Dessesaure weaves clinical observations, actionable boundary practices, and compassionate self-inquiry. A roadmap for women and empathetic partners seeking deep emotional intimacy while sustaining an inviolable sense of self.',
-    excerptTitle: 'Chapter I · The Quiet Surrender',
+      'A therapist-informed workbook designed to help you recognize unhealthy relationship patterns, rebuild self-trust, strengthen boundaries, and reconnect with your identity—whether you are questioning your relationship, navigating separation, or healing after heartbreak.',
+    excerptTitle: 'From the Back Cover · Inside the Toolkit',
     excerptParagraphs: [
-      'Most of us do not wake up one morning and decide to abandon ourselves. It happens in softer increments—a preference swallowed to keep the peace, an intuition negotiated away so love feels less fragile, a boundary softened before anyone even asked us to move it.',
-      'Relational sovereignty is not the refusal of closeness; it is the precondition for real intimacy. When you can remain anchored inside your own values, nervous system, and voice, affection stops feeling like a performance and becomes a genuine meeting between two whole people.',
-      'Throughout these pages, we gently trace where self-erasure first learned to look like devotion—and practice returning to yourself without closing your heart.',
+      'Have you ever loved someone so deeply that you slowly lost yourself? You question your feelings, replay conversations, and apologize just to keep the peace. Somewhere along the way, your needs, boundaries, and sense of self begin to disappear. It’s time to find your way back to yourself.',
+      'Stop Losing Yourself in Love is a therapist-informed workbook designed to help you recognize unhealthy relationship patterns, rebuild self-trust, strengthen boundaries, and reconnect with your identity.',
+      'Whether you’re questioning your relationship, navigating separation, or healing after heartbreak, this toolkit offers practical exercises to help you move forward. You can love deeply without losing yourself.',
     ],
   },
 };

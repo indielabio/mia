@@ -42,7 +42,7 @@
           <div class="book-frame">
             <img
               src="/images/book-cover.jpg"
-              alt="Stop Losing Yourself in Love by Mia Dessesaure, LCSW hardcover book cover"
+              alt="Stop Losing Yourself in Love: The Relationship Recovery & Self-Trust Toolkit by Mia Dessesaure, LCSW"
               class="book-image"
             />
           </div>
@@ -50,7 +50,10 @@
 
         <div class="book-copy">
           <span class="label-caps book-eyebrow">{site.book.eyebrow}</span>
-          <h2 class="book-title font-serif">{site.book.title}</h2>
+          <div>
+            <h2 class="book-title font-serif">{site.book.title}</h2>
+            <p class="book-subtitle">{site.book.subtitle}</p>
+          </div>
           <p class="book-quote font-serif">{site.book.quote}</p>
           <p class="book-summary">{site.book.summary}</p>
 
@@ -68,7 +71,7 @@
               class="pill-btn pill-btn-outline"
               onclick={() => (excerptOpen = true)}
             >
-              Read Chapter Excerpt
+              Inside the Toolkit
             </button>
           </div>
         </div>
@@ -158,11 +161,14 @@
 
   .book-frame {
     width: 100%;
-    max-width: 23rem;
-    border-radius: var(--radius-xl);
+    max-width: 19.5rem;
+    border-radius: 0.35rem 0.75rem 0.75rem 0.35rem;
     overflow: hidden;
     background-color: var(--surface);
-    box-shadow: var(--shadow-editorial);
+    border: 1px solid rgba(29, 27, 24, 0.1);
+    box-shadow:
+      -6px 14px 32px -10px rgba(29, 27, 24, 0.24),
+      0 2px 6px rgba(29, 27, 24, 0.08);
   }
 
   .book-image {
@@ -187,6 +193,13 @@
     line-height: 1.14;
     letter-spacing: -0.015em;
     color: var(--on-surface);
+  }
+
+  .book-subtitle {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--secondary);
+    margin-top: 0.45rem;
   }
 
   .book-quote {
