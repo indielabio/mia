@@ -9,6 +9,8 @@
   import Footer from './lib/components/Footer.svelte';
 </script>
 
+<div class="paper-grain" aria-hidden="true"></div>
+
 <Navigation />
 
 <main>

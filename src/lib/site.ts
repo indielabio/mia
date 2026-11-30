@@ -5,7 +5,7 @@ export const site = {
     fullName: 'Mia Dessesaure, LCSW',
     subtitle: 'Psychotherapy & Studio',
     license: 'New York State Licensed Clinical Social Worker',
-    experience: '7+ Years Clinical Experience',
+    experience: '7+ Years Clinical Practice',
   },
   contact: {
     phoneDisplay: '(929) 684-0752',
@@ -24,40 +24,48 @@ export const site = {
     amazonBook: 'https://www.amazon.com/Stop-Losing-Yourself-Love-Relationship/dp/B0HPZRPHP7',
   },
   navLinks: [
-    { id: 'about', label: 'About', href: '#about' },
-    { id: 'practice', label: 'Practice & Offerings', href: '#practice' },
+    { id: 'about', label: 'Founder', href: '#about' },
+    { id: 'practice', label: 'Practice', href: '#practice' },
     { id: 'book', label: 'The Book', href: '#book' },
-    { id: 'directory', label: 'Portals & Registry', href: '#directory' },
-    { id: 'contact', label: 'Contact', href: '#contact' },
+    { id: 'directory', label: 'Portals', href: '#directory' },
+    { id: 'contact', label: 'Inquire', href: '#contact' },
   ],
   philosophyPillars: [
     {
+      index: '01',
       title: 'Relational Sovereignty',
+      tag: 'Boundaries & Attachment',
       description:
         'Deconstruct chronic codependency, people-pleasing, and porous emotional boundaries to establish honest, enduring communion with others without sacrificing self.',
-      tone: 'primary' as const,
-      icon: 'heart' as const,
+      inSession:
+        'We examine how early attachment shaped your instinct to over-accommodate, then practice clear, embodied boundary-setting in real-time relationships.',
     },
     {
+      index: '02',
       title: 'Psychodynamic Insight',
+      tag: 'Unconscious Blueprints',
       description:
-        'Uncover unconscious blueprints and early relational patterns to break cycles of anxiety, self-sabotage, imposter feelings, and internalized critique.',
-      tone: 'secondary' as const,
-      icon: 'mind' as const,
+        'Uncover unconscious relational patterns and early developmental models to interrupt cycles of anxiety, self-sabotage, imposter feelings, and internalized critique.',
+      inSession:
+        'Rather than masking symptoms, we trace recurring emotional knots back to their root so insight turns into lasting self-trust.',
     },
     {
+      index: '03',
       title: 'Somatic & Mindful Grounding',
+      tag: 'Nervous System & CBT',
       description:
         'Gentle nervous system re-attunement and mindfulness-informed CBT for adults and creatives navigating burnout, hypervigilance, depression, and unexpressed grief.',
-      tone: 'tertiary' as const,
-      icon: 'lotus' as const,
+      inSession:
+        'Practical cognitive reframing paired with somatic awareness helps steady racing thoughts and restore calm agency in daily life.',
     },
     {
+      index: '04',
       title: 'Couples & Intimacy',
+      tag: 'Repair & Depth',
       description:
         'Reframing conflict into an invitation for deeper connection. Navigate vulnerability, family dynamics, communication paralysis, and trust restoration.',
-      tone: 'neutral' as const,
-      icon: 'connection' as const,
+      inSession:
+        'A structured, compassionate space where both partners feel heard, patterns become visible, and intimacy is rebuilt with clarity.',
     },
   ],
   clinicalFocusAreas: [
@@ -76,32 +84,45 @@ export const site = {
   ],
   directories: [
     {
-      category: 'Registry',
+      index: '01',
+      category: 'Verified Registry',
       title: 'Psychology Today',
-      description: 'Official verified clinical social worker profile, modalities, and credentials.',
+      description:
+        'Official NYS Licensed Clinical Social Worker profile, modalities & credentials.',
       href: 'https://www.psychologytoday.com/us/therapists/mia-dessesaure-bronx-ny/1612306',
     },
     {
-      category: 'Appointments',
+      index: '02',
+      category: 'Direct Scheduling',
       title: 'Zocdoc Registry',
-      description: 'Direct online scheduling, verified client feedback, and intake availability.',
+      description: 'Real-time online booking, intake availability & verified client reviews.',
       href: 'https://www.zocdoc.com/practice/mia-dessesaure-therapy-148918',
     },
     {
-      category: 'Insurance',
+      index: '03',
+      category: 'Insurance & Care',
       title: 'Headway Network',
-      description: 'Verify in-network insurance benefits and manage appointments with ease.',
+      description: 'Verify in-network insurance coverage and manage appointments seamlessly.',
       href: 'https://care.headway.co/providers/mia-dessesaure',
     },
     {
-      category: 'Author Page',
-      title: 'Amazon Monograph',
-      description: 'Explore "Stop Losing Yourself in Love", reader reviews, and published work.',
+      index: '04',
+      category: 'Published Workbook',
+      title: 'Amazon Edition',
+      description: 'Stop Losing Yourself in Love: The Relationship Recovery & Self-Trust Toolkit.',
       href: 'https://www.amazon.com/Stop-Losing-Yourself-Love-Relationship/dp/B0HPZRPHP7',
+    },
+    {
+      index: '05',
+      category: 'Clinical Background',
+      title: 'LinkedIn Profile',
+      description: 'Clinical experience, licensure, and professional background across New York.',
+      href: 'https://www.linkedin.com/in/mia-dessesaure-lcsw-89a3b358/',
     },
   ],
   book: {
-    eyebrow: 'Featured Workbook & Published Guide',
+    eyebrow: 'Published Workbook',
+    isbn: 'ISBN 979-8-1663-2896-0',
     title: 'Stop Losing Yourself in Love',
     subtitle: 'The Relationship Recovery & Self-Trust Toolkit',
     quote: '“You can love deeply without losing yourself.”',

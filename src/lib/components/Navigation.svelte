@@ -2,13 +2,18 @@
   import { site } from '../site';
 
   let scrolled = $state(false);
+  let scrollProgress = $state(0);
   let mobileMenuOpen = $state(false);
   let activeSection = $state('about');
 
   function handleScroll() {
-    scrolled = window.scrollY > 24;
+    const y = window.scrollY;
+    scrolled = y > 24;
 
-    const offset = 150;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+
+    const offset = 180;
     for (let i = site.navLinks.length - 1; i >= 0; i--) {
       const link = site.navLinks[i];
       const el = document.getElementById(link.id);
@@ -17,7 +22,7 @@
         return;
       }
     }
-    activeSection = 'about';
+    activeSection = '';
   }
 
   function handleKeydown(event: KeyboardEvent) {
@@ -33,13 +38,17 @@
 
 <svelte:window onscroll={handleScroll} onkeydown={handleKeydown} />
 
+<div class="progress-rail" aria-hidden="true">
+  <div class="progress-bar" style="width: {scrollProgress}%"></div>
+</div>
+
 <header class="site-header" class:scrolled>
-  <div class="editorial-container header-inner">
+  <div class="atelier-wrap header-inner">
     <a href="#top" class="brand" onclick={closeMobileMenu}>
       <img src="/images/logo.png" alt="Mia Dessesaure Logo" class="brand-logo" />
-      <div class="brand-text">
-        <span class="brand-name">{site.brand.name}</span>
-        <span class="brand-subtitle label-caps">{site.brand.subtitle}</span>
+      <div class="brand-lockup">
+        <span class="brand-name font-serif">{site.brand.name}</span>
+        <span class="brand-sub micro-label">{site.brand.subtitle}</span>
       </div>
     </a>
 
@@ -47,7 +56,7 @@
       {#each site.navLinks as link (link.id)}
         <a
           href={link.href}
-          class="nav-link"
+          class="nav-link micro-label"
           class:active={activeSection === link.id}
           aria-current={activeSection === link.id ? 'page' : undefined}
         >
@@ -57,23 +66,23 @@
     </nav>
 
     <div class="header-actions">
-      <a href={site.contact.phoneHref} class="phone-link label-caps">
+      <a href={site.contact.phoneHref} class="phone-link micro-label">
         {site.contact.phoneDisplay}
       </a>
       <a
         href={site.links.booking}
-        class="pill-btn pill-btn-clay header-cta"
+        class="atelier-btn atelier-btn-ghost header-cta"
         target="_blank"
         rel="noopener noreferrer"
       >
-        Schedule Consultation
+        Book Consultation
       </a>
 
       <button
         type="button"
         class="mobile-toggle"
         onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
-        aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
         aria-expanded={mobileMenuOpen}
       >
         <span class="hamburger" class:open={mobileMenuOpen}></span>
@@ -92,56 +101,72 @@
 {/if}
 
 <aside class="mobile-drawer" class:open={mobileMenuOpen} aria-label="Mobile navigation">
-  <div class="drawer-header">
-    <span class="label-caps drawer-eyebrow">Navigation</span>
+  <div class="drawer-top">
+    <span class="micro-label drawer-eyebrow">Index</span>
   </div>
+
   <nav class="drawer-nav">
-    {#each site.navLinks as link (link.id)}
+    {#each site.navLinks as link, i (link.id)}
       <a
         href={link.href}
         class="drawer-link"
         class:active={activeSection === link.id}
         onclick={closeMobileMenu}
       >
-        {link.label}
+        <span class="drawer-num micro-label">0{i + 1}</span>
+        <span class="drawer-label font-serif">{link.label}</span>
       </a>
     {/each}
   </nav>
+
   <div class="drawer-footer">
-    <a href={site.contact.phoneHref} class="drawer-phone label-caps" onclick={closeMobileMenu}>
-      Call Studio: {site.contact.phoneDisplay}
+    <a href={site.contact.phoneHref} class="drawer-phone micro-label" onclick={closeMobileMenu}>
+      {site.contact.phoneDisplay}
     </a>
     <a
       href={site.links.booking}
-      class="pill-btn pill-btn-primary drawer-cta"
+      class="atelier-btn atelier-btn-ink drawer-cta"
       target="_blank"
       rel="noopener noreferrer"
       onclick={closeMobileMenu}
     >
-      Schedule Consultation
+      Book Consultation
     </a>
   </div>
 </aside>
 
 <style>
+  .progress-rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background-color: var(--terracotta);
+    transition: width 0.1s linear;
+  }
+
   .site-header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 50;
-    background-color: rgba(255, 248, 243, 0.9);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(217, 194, 187, 0.28);
-    transition:
-      box-shadow 0.3s var(--ease-soft),
-      background-color 0.3s var(--ease-soft);
+    background-color: rgba(247, 243, 236, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--hairline);
+    transition: background-color 0.35s var(--ease-soft);
   }
 
   .site-header.scrolled {
-    background-color: rgba(255, 248, 243, 0.96);
-    box-shadow: 0 1px 10px rgba(29, 27, 24, 0.05);
+    background-color: rgba(247, 243, 236, 0.95);
   }
 
   .header-inner {
@@ -149,111 +174,115 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding-block: 1.05rem;
+    height: var(--header-height);
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.85rem;
     flex-shrink: 0;
   }
 
   .brand-logo {
-    height: 2.5rem;
+    height: 2.35rem;
     width: auto;
     object-fit: contain;
   }
 
-  .brand-text {
+  .brand-lockup {
     display: flex;
     flex-direction: column;
+    gap: 0.15rem;
   }
 
   .brand-name {
-    font-family: var(--font-serif);
-    font-size: 1.375rem;
+    font-size: 1.4rem;
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1;
     letter-spacing: -0.01em;
-    color: var(--on-surface);
+    color: var(--ink);
   }
 
-  .brand-subtitle {
-    color: var(--on-surface-variant);
-    font-size: 0.65rem;
-    letter-spacing: 0.16em;
-    margin-top: 0.2rem;
+  .brand-sub {
+    font-size: 0.6rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.22em;
   }
 
   .desktop-nav {
     display: none;
     align-items: center;
-    gap: 1.75rem;
+    gap: 2.25rem;
   }
 
   .nav-link {
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--on-surface-variant);
-    padding-block: 0.3rem;
-    border-bottom: 1.5px solid transparent;
-    transition:
-      color 0.25s var(--ease-soft),
-      border-color 0.25s var(--ease-soft);
+    position: relative;
+    color: var(--ink-soft);
+    padding-block: 0.4rem;
+    transition: color 0.3s var(--ease-soft);
   }
 
-  .nav-link:hover {
-    color: var(--on-surface);
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--terracotta);
+    transition: width 0.4s var(--ease-atelier);
   }
 
+  .nav-link:hover,
   .nav-link.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
+    color: var(--ink);
+  }
+
+  .nav-link.active::after,
+  .nav-link:hover::after {
+    width: 100%;
   }
 
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 1.15rem;
+    gap: 1.5rem;
     flex-shrink: 0;
   }
 
   .phone-link {
     display: none;
-    color: var(--on-surface-variant);
-    letter-spacing: 0.1em;
-    padding: 0.4rem 0.5rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.14em;
     transition: color 0.25s var(--ease-soft);
   }
 
   .phone-link:hover {
-    color: var(--primary);
+    color: var(--terracotta);
   }
 
   .header-cta {
-    padding: 0.625rem 1.35rem;
-    font-size: 0.85rem;
+    padding: 0.65rem 1.35rem;
+    font-size: 0.7rem;
   }
 
   .mobile-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid rgba(217, 194, 187, 0.55);
-    background-color: var(--surface);
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 9999px;
   }
 
   .hamburger {
     position: relative;
     display: block;
-    width: 1.1rem;
-    height: 1.5px;
-    background-color: var(--on-surface);
+    width: 1.05rem;
+    height: 1px;
+    background-color: var(--ink);
     transition: background-color 0.25s var(--ease-soft);
   }
 
@@ -262,21 +291,21 @@
     content: '';
     position: absolute;
     left: 0;
-    width: 1.1rem;
-    height: 1.5px;
-    background-color: var(--on-surface);
+    width: 1.05rem;
+    height: 1px;
+    background-color: var(--ink);
     transition:
-      transform 0.25s var(--ease-editorial),
-      top 0.25s var(--ease-editorial),
-      bottom 0.25s var(--ease-editorial);
+      transform 0.3s var(--ease-atelier),
+      top 0.3s var(--ease-atelier),
+      bottom 0.3s var(--ease-atelier);
   }
 
   .hamburger::before {
-    top: -5px;
+    top: -4.5px;
   }
 
   .hamburger::after {
-    bottom: -5px;
+    bottom: -4.5px;
   }
 
   .hamburger.open {
@@ -297,7 +326,7 @@
     position: fixed;
     inset: 0;
     z-index: 48;
-    background-color: rgba(29, 27, 24, 0.28);
+    background-color: rgba(26, 23, 20, 0.36);
     backdrop-filter: blur(4px);
   }
 
@@ -306,17 +335,16 @@
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(21rem, 86vw);
+    width: min(23rem, 88vw);
     z-index: 49;
-    background-color: var(--surface);
-    border-left: 1px solid rgba(217, 194, 187, 0.5);
-    padding: 6.25rem 2rem 2.25rem;
+    background-color: var(--paper);
+    border-left: 1px solid var(--hairline);
+    padding: 6.5rem 2.25rem 2.5rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transform: translateX(100%);
-    transition: transform 0.35s var(--ease-editorial);
-    box-shadow: var(--shadow-ambient);
+    transition: transform 0.45s var(--ease-atelier);
   }
 
   .mobile-drawer.open {
@@ -324,29 +352,40 @@
   }
 
   .drawer-eyebrow {
-    color: var(--secondary);
+    color: var(--sage);
   }
 
   .drawer-nav {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
     margin-top: 1.5rem;
     margin-bottom: auto;
+    border-top: 1px solid var(--hairline);
   }
 
   .drawer-link {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    color: var(--on-surface);
-    padding-block: 0.75rem;
-    border-bottom: 1px solid rgba(217, 194, 187, 0.35);
-    transition: color 0.2s var(--ease-soft);
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--hairline);
+    transition: color 0.25s var(--ease-soft);
   }
 
-  .drawer-link.active,
-  .drawer-link:hover {
-    color: var(--primary);
+  .drawer-num {
+    color: var(--sage);
+  }
+
+  .drawer-label {
+    font-size: 1.85rem;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .drawer-link.active .drawer-label,
+  .drawer-link:hover .drawer-label {
+    color: var(--terracotta);
+    font-style: italic;
   }
 
   .drawer-footer {
@@ -357,8 +396,8 @@
   }
 
   .drawer-phone {
-    color: var(--on-surface-variant);
     text-align: center;
+    color: var(--ink-soft);
   }
 
   .drawer-cta {
@@ -371,11 +410,11 @@
     }
 
     .brand-name {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
     }
 
     .brand-logo {
-      height: 2.15rem;
+      height: 2rem;
     }
   }
 
@@ -385,7 +424,7 @@
     }
   }
 
-  @media (min-width: 1180px) {
+  @media (min-width: 1120px) {
     .desktop-nav {
       display: flex;
     }

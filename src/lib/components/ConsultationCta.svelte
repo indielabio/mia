@@ -26,29 +26,35 @@
 </script>
 
 <section id="contact" class="cta-section" bind:this={sectionRef}>
-  <div class="editorial-container">
-    <div class="cta-inner reveal" class:visible>
-      <span class="label-caps cta-eyebrow">Begin Your Collaborative Journey</span>
-      <h2 class="cta-headline font-serif">Schedule a complimentary introductory consultation.</h2>
+  <div class="atelier-wrap">
+    <div class="cta-canvas reveal" class:visible>
+      <span class="micro-label cta-eyebrow">05 / Begin Your Journey</span>
+      <h2 class="cta-headline font-serif">
+        Begin a quiet, <em>meaningful</em> conversation.
+      </h2>
       <p class="cta-copy">
-        Choosing the right psychotherapist is an intimate and consequential decision. We begin with
-        an introductory consultation to discuss your goals, answer questions about insurance and
-        modalities, and assess relational fit.
+        Choosing the right therapist is a deeply personal decision. Start with an introductory
+        consultation to discuss what brings you here, confirm insurance benefits, and explore
+        whether our work together feels aligned.
       </p>
 
       <div class="cta-actions">
         <a
           href={site.links.booking}
-          class="pill-btn pill-btn-primary cta-primary"
+          class="atelier-btn atelier-btn-terracotta"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Request Consultation Time
+          Request Consultation via Headway
         </a>
-        <a href={site.contact.phoneHref} class="pill-btn pill-btn-outline cta-secondary">
-          Call Studio: {site.contact.phoneDisplay}
+        <a href={site.contact.phoneHref} class="atelier-btn atelier-btn-ghost">
+          Call {site.contact.phoneDisplay}
         </a>
       </div>
+
+      <p class="micro-label cta-footnote">
+        {site.contact.location} · Private Telehealth Across New York State · {site.contact.hours}
+      </p>
     </div>
   </div>
 </section>
@@ -56,39 +62,44 @@
 <style>
   .cta-section {
     width: 100%;
-    background-color: var(--surface-container-low);
-    border-top: 1px solid rgba(217, 194, 187, 0.35);
-    padding-block: 5.5rem;
+    background-color: var(--paper);
+    border-top: 1px solid var(--hairline);
+    padding-block: 6.5rem;
   }
 
-  .cta-inner {
-    max-width: 48rem;
+  .cta-canvas {
+    max-width: 54rem;
     margin: 0 auto;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.85rem;
   }
 
   .cta-eyebrow {
-    color: var(--primary);
+    color: var(--terracotta);
   }
 
   .cta-headline {
-    font-size: clamp(2.15rem, 4vw, 3.25rem);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    color: var(--on-surface);
+    font-size: clamp(2.75rem, 5.6vw, 4.9rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .cta-headline em {
+    font-style: italic;
+    color: var(--terracotta);
   }
 
   .cta-copy {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 300;
-    line-height: 1.75;
-    color: var(--on-surface-variant);
-    max-width: 39rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    max-width: 38rem;
   }
 
   .cta-actions {
@@ -96,23 +107,21 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
+    gap: 1rem 1.25rem;
     padding-top: 0.75rem;
   }
 
-  .cta-primary {
-    padding: 1rem 2.25rem;
-    box-shadow: var(--shadow-cta-lg);
-  }
-
-  .cta-secondary {
-    padding: 1rem 2rem;
-    background-color: var(--surface);
+  .cta-footnote {
+    color: var(--ink-muted);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+    width: 100%;
+    max-width: 38rem;
   }
 
   @media (min-width: 768px) {
     .cta-section {
-      padding-block: 7rem;
+      padding-block: 8.5rem;
     }
   }
 </style>

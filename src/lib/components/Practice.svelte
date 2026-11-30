@@ -3,6 +3,7 @@
 
   let sectionRef: HTMLElement;
   let visible = $state(false);
+  let openIndex = $state<number>(0);
 
   $effect(() => {
     const observer = new IntersectionObserver(
@@ -14,7 +15,7 @@
           }
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
 
     if (sectionRef) {
@@ -23,265 +24,344 @@
 
     return () => observer.disconnect();
   });
+
+  function togglePillar(idx: number) {
+    openIndex = openIndex === idx ? -1 : idx;
+  }
 </script>
 
-<section id="practice" class="practice-section" bind:this={sectionRef}>
-  <div class="editorial-container">
-    <div class="practice-grid reveal" class:visible>
-      <div class="practice-intro">
-        <span class="label-caps section-eyebrow">Clinical Philosophy</span>
-        <h2 class="section-headline font-serif">
-          An integrative vessel for meaningful human transformation.
+<section id="practice" class="practice-dark" bind:this={sectionRef}>
+  <div class="atelier-wrap">
+    <div class="chapter-bar reveal" class:visible>
+      <span class="micro-label chapter-num">02 / Clinical Philosophy</span>
+      <span class="micro-label chapter-meta">Integrative Methodology</span>
+    </div>
+
+    <div class="practice-split">
+      <div class="practice-intro reveal" class:visible>
+        <h2 class="practice-headline font-serif">
+          An integrative vessel for <em>meaningful</em> human transformation.
         </h2>
-        <p class="section-copy">
-          Therapy with Mia Dessesaure moves past superficial symptom management. Grounded in
-          psychodynamic theory, attachment psychology, CBT, and somatic grounding, our collaborative
-          work unearths the rooted truths that dictate how you love, lead, and relate.
+        <p class="practice-copy">
+          Therapy with Mia Dessesaure moves beyond surface-level symptom management. Grounded in
+          psychodynamic theory, attachment psychology, CBT, and somatic regulation, our
+          collaborative work unearths the rooted truths that shape how you love, lead, and relate.
         </p>
+
+        <div class="practice-cta">
+          <a
+            href={site.links.headway}
+            class="atelier-btn atelier-btn-ivory"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Verify Insurance via Headway
+          </a>
+        </div>
       </div>
 
-      <div class="pillars-grid">
-        {#each site.philosophyPillars as pillar (pillar.title)}
-          <article class="pillar-card">
-            <div class="pillar-icon tone-{pillar.tone}" aria-hidden="true">
-              {#if pillar.icon === 'heart'}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
-                  />
-                </svg>
-              {:else if pillar.icon === 'mind'}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"
-                  />
-                </svg>
-              {:else if pillar.icon === 'lotus'}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 21c4.5-2.25 7.5-5.75 7.5-10.25 0-1.9-.65-3.65-1.75-5-.85 2.05-2.45 3.6-4.5 4.25.5-2.6-.1-5.2-1.25-7-1.15 1.8-1.75 4.4-1.25 7-2.05-.65-3.65-2.2-4.5-4.25-1.1 1.35-1.75 3.1-1.75 5C4.5 15.25 7.5 18.75 12 21Z"
-                  />
-                </svg>
-              {:else}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"
-                  />
-                </svg>
+      <div class="pillars-ledger reveal reveal-delay-1" class:visible>
+        {#each site.philosophyPillars as pillar, idx (pillar.index)}
+          {@const isOpen = openIndex === idx}
+          <article class="pillar-row" class:open={isOpen}>
+            <button
+              type="button"
+              class="pillar-trigger"
+              aria-expanded={isOpen}
+              onclick={() => togglePillar(idx)}
+            >
+              <span class="micro-label pillar-num">{pillar.index}</span>
+              <div class="pillar-head">
+                <h3 class="pillar-title font-serif">{pillar.title}</h3>
+                <span class="micro-label pillar-tag">{pillar.tag}</span>
+              </div>
+              <span class="pillar-plus" class:rotated={isOpen} aria-hidden="true">+</span>
+            </button>
+
+            <div class="pillar-body">
+              <p class="pillar-desc">{pillar.description}</p>
+              {#if isOpen}
+                <div class="pillar-detail">
+                  <span class="micro-label detail-eyebrow">In Session</span>
+                  <p class="detail-copy">{pillar.inSession}</p>
+                </div>
               {/if}
             </div>
-            <h3 class="pillar-title font-serif">{pillar.title}</h3>
-            <p class="pillar-desc">{pillar.description}</p>
           </article>
         {/each}
       </div>
     </div>
 
-    <div class="specialties-strip reveal" class:visible>
-      <div class="specialties-heading">
-        <span class="label-caps specialties-eyebrow">Clinical Specialties &amp; Areas of Focus</span
-        >
-        <p class="specialties-sub">
-          Personalized, affirming care tailored to each client’s rhythm and history.
+    <div class="focus-block reveal reveal-delay-2" class:visible>
+      <div class="focus-header">
+        <span class="micro-label focus-eyebrow">Areas of Clinical Focus</span>
+        <p class="focus-note">
+          Affirming, individualized care tailored to each client’s nervous system, pace, and lived
+          context.
         </p>
       </div>
 
-      <ul class="subject-tags" aria-label="Areas of clinical expertise">
-        {#each site.clinicalFocusAreas as area (area)}
-          <li class="subject-tag">{area}</li>
+      <ol class="focus-grid">
+        {#each site.clinicalFocusAreas as area, i (area)}
+          <li class="focus-item">
+            <span class="micro-label focus-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="focus-name font-serif">{area}</span>
+          </li>
         {/each}
-      </ul>
+      </ol>
     </div>
   </div>
 </section>
 
 <style>
-  .practice-section {
+  .practice-dark {
     width: 100%;
-    background-color: var(--surface);
-    padding-block: 5rem;
+    background-color: var(--espresso);
+    color: var(--espresso-ink);
+    padding-block: 6rem;
   }
 
-  .practice-grid {
+  .chapter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--espresso-border);
+    margin-bottom: 3.75rem;
+  }
+
+  .chapter-num {
+    color: var(--terracotta-light);
+  }
+
+  .chapter-meta {
+    color: var(--espresso-muted);
+  }
+
+  .practice-split {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 3.5rem;
     align-items: start;
   }
 
-  .section-eyebrow {
-    color: var(--secondary);
+  .practice-headline {
+    font-size: clamp(2.4rem, 4.3vw, 3.9rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--espresso-ink);
   }
 
-  .section-headline {
-    font-size: clamp(2rem, 3.4vw, 2.85rem);
-    font-weight: 400;
-    line-height: 1.18;
-    letter-spacing: -0.015em;
-    color: var(--on-surface);
-    margin-top: 0.75rem;
+  .practice-headline em {
+    font-style: italic;
+    color: var(--terracotta-light);
   }
 
-  .section-copy {
-    color: var(--on-surface-variant);
-    margin-top: 1.5rem;
-    line-height: 1.75;
-    max-width: 34rem;
+  .practice-copy {
+    margin-top: 1.75rem;
+    color: var(--espresso-muted);
+    line-height: 1.82;
+    max-width: 31rem;
   }
 
-  .pillars-grid {
+  .practice-cta {
+    margin-top: 2.5rem;
+  }
+
+  .pillars-ledger {
+    border-top: 1px solid var(--espresso-border);
+  }
+
+  .pillar-row {
+    border-bottom: 1px solid var(--espresso-border);
+    transition: background-color 0.35s var(--ease-soft);
+  }
+
+  .pillar-row:hover {
+    background-color: rgba(244, 238, 229, 0.025);
+  }
+
+  .pillar-trigger {
+    width: 100%;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 2.5rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    text-align: left;
+    padding: 1.85rem 0.75rem 0.9rem;
   }
 
-  .pillar-card {
-    background-color: var(--surface-container-lowest);
-    border: 1px solid rgba(217, 194, 187, 0.45);
-    border-radius: var(--radius-xl);
-    padding: 2rem;
-    box-shadow: var(--shadow-card);
+  .pillar-num {
+    color: var(--terracotta-light);
+  }
+
+  .pillar-head {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    transition:
-      border-color 0.25s var(--ease-soft),
-      transform 0.3s var(--ease-editorial);
-  }
-
-  .pillar-card:hover {
-    border-color: rgba(125, 61, 41, 0.38);
-    transform: translateY(-2px);
-  }
-
-  .pillar-icon {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .pillar-icon svg {
-    width: 1.2rem;
-    height: 1.2rem;
-  }
-
-  .tone-primary {
-    background-color: var(--primary-fixed);
-    color: var(--primary);
-  }
-
-  .tone-secondary {
-    background-color: var(--secondary-fixed);
-    color: var(--secondary);
-  }
-
-  .tone-tertiary {
-    background-color: var(--tertiary-fixed);
-    color: var(--tertiary);
-  }
-
-  .tone-neutral {
-    background-color: var(--surface-container-highest);
-    color: var(--on-surface);
+    gap: 0.4rem;
   }
 
   .pillar-title {
-    font-size: 1.3rem;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--on-surface);
+    font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--espresso-ink);
+    transition: color 0.25s var(--ease-soft);
   }
 
-  .pillar-desc {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--on-surface-variant);
+  .pillar-row:hover .pillar-title,
+  .pillar-row.open .pillar-title {
+    color: var(--terracotta-light);
   }
 
-  .specialties-strip {
-    margin-top: 4rem;
-    padding-top: 2.75rem;
-    border-top: 1px solid rgba(217, 194, 187, 0.45);
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    align-items: center;
+  .pillar-tag {
+    color: var(--sage-muted);
+    font-size: 0.65rem;
   }
 
-  .specialties-eyebrow {
-    color: var(--primary);
-    display: block;
-  }
-
-  .specialties-sub {
-    font-size: 0.925rem;
-    color: var(--on-surface-variant);
-    margin-top: 0.4rem;
-  }
-
-  .subject-tags {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
-  }
-
-  .subject-tag {
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--on-surface-variant);
-    background-color: var(--surface-container-low);
-    border: 1px solid rgba(217, 194, 187, 0.6);
-    border-radius: var(--radius-pill);
-    padding: 0.5rem 1rem;
+  .pillar-plus {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--espresso-muted);
+    padding-left: 0.5rem;
     transition:
-      background-color 0.25s var(--ease-soft),
-      border-color 0.25s var(--ease-soft),
+      transform 0.35s var(--ease-atelier),
       color 0.25s var(--ease-soft);
   }
 
-  .subject-tag:hover {
-    background-color: var(--surface-container);
-    border-color: var(--primary-container);
-    color: var(--on-surface);
+  .pillar-plus.rotated {
+    transform: rotate(45deg);
+    color: var(--terracotta-light);
   }
 
-  @media (min-width: 640px) {
-    .pillars-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.75rem;
+  .pillar-body {
+    padding: 0 1.25rem 1.85rem 4.25rem;
+  }
+
+  .pillar-desc {
+    color: var(--espresso-muted);
+    font-size: 0.94rem;
+    line-height: 1.75;
+    max-width: 38rem;
+  }
+
+  .pillar-detail {
+    margin-top: 1.25rem;
+    padding: 1.15rem 1.35rem;
+    background-color: var(--espresso-elevated);
+    border-left: 1.5px solid var(--terracotta-light);
+  }
+
+  .detail-eyebrow {
+    color: var(--terracotta-light);
+    display: block;
+    margin-bottom: 0.45rem;
+  }
+
+  .detail-copy {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--espresso-ink);
+  }
+
+  /* Clinical Focus Index */
+  .focus-block {
+    margin-top: 5.5rem;
+    padding-top: 3.5rem;
+    border-top: 1px solid var(--espresso-border);
+  }
+
+  .focus-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .focus-eyebrow {
+    color: var(--terracotta-light);
+  }
+
+  .focus-note {
+    font-size: 0.9rem;
+    color: var(--espresso-muted);
+    max-width: 30rem;
+  }
+
+  .focus-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--espresso-border);
+  }
+
+  .focus-item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.15rem 0.75rem;
+    border-bottom: 1px solid var(--espresso-border);
+    transition:
+      background-color 0.25s var(--ease-soft),
+      padding-left 0.35s var(--ease-atelier);
+  }
+
+  .focus-item:hover {
+    background-color: rgba(244, 238, 229, 0.035);
+    padding-left: 1.15rem;
+  }
+
+  .focus-num {
+    color: var(--sage-muted);
+    font-size: 0.64rem;
+  }
+
+  .focus-name {
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--espresso-ink);
+  }
+
+  @media (max-width: 639px) {
+    .pillar-trigger {
+      grid-template-columns: 2rem 1fr auto;
+      padding-inline: 0.25rem;
+    }
+
+    .pillar-body {
+      padding: 0 0.25rem 1.5rem 2.75rem;
     }
   }
 
   @media (min-width: 768px) {
-    .practice-section {
-      padding-block: 6.5rem;
+    .practice-dark {
+      padding-block: 8rem;
+    }
+
+    .focus-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
-    .practice-grid {
+    .practice-split {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 3.5rem;
+      gap: 5rem;
     }
 
-    .specialties-strip {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 3.5rem;
+    .practice-intro {
+      position: sticky;
+      top: 7.5rem;
+    }
+
+    .focus-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

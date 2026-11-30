@@ -14,7 +14,7 @@
           }
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     if (sectionRef) {
@@ -26,160 +26,192 @@
 </script>
 
 <section id="directory" class="directory-section" bind:this={sectionRef}>
-  <div class="editorial-container">
-    <div class="directory-header reveal" class:visible>
-      <span class="label-caps section-eyebrow">Curated Portals &amp; Network Directory</span>
-      <h2 class="section-headline font-serif">Verified across professional directories</h2>
-      <p class="section-copy">
-        Seamlessly verify credentials, review insurance compatibility, book through institutional
-        portals, or explore Mia’s published clinical work.
+  <div class="atelier-wrap">
+    <div class="chapter-bar reveal" class:visible>
+      <span class="micro-label chapter-num">04 / Verified Portals</span>
+      <span class="micro-label chapter-meta">Clinical &amp; Institutional Directory</span>
+    </div>
+
+    <div class="directory-intro reveal" class:visible>
+      <h2 class="directory-headline font-serif">
+        Verified across <em>trusted</em> clinical registries.
+      </h2>
+      <p class="directory-copy">
+        Verify licensure, confirm in-network insurance benefits, schedule directly through clinical
+        portals, or explore Mia’s published work.
       </p>
     </div>
 
-    <div class="directory-grid reveal" class:visible>
-      {#each site.directories as portal (portal.title)}
-        <a href={portal.href} class="portal-card" target="_blank" rel="noopener noreferrer">
-          <div class="portal-top">
-            <span class="label-caps portal-category">{portal.category}</span>
-            <svg
-              class="portal-arrow"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M6 14 14 6m0 0H7.5M14 6v6.5"
-              />
-            </svg>
-          </div>
-          <h3 class="portal-title font-serif">{portal.title}</h3>
-          <p class="portal-desc">{portal.description}</p>
-        </a>
+    <ul class="index-list reveal reveal-delay-1" class:visible>
+      {#each site.directories as portal (portal.index)}
+        <li class="index-item">
+          <a href={portal.href} class="index-row" target="_blank" rel="noopener noreferrer">
+            <span class="micro-label row-num">{portal.index}</span>
+            <span class="row-title font-serif">{portal.title}</span>
+            <span class="micro-label row-cat">{portal.category}</span>
+            <span class="row-desc">{portal.description}</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
       {/each}
-    </div>
+    </ul>
   </div>
 </section>
 
 <style>
   .directory-section {
     width: 100%;
-    background-color: var(--surface);
-    border-top: 1px solid rgba(217, 194, 187, 0.35);
-    padding-block: 4.5rem;
+    background-color: var(--paper-warm);
+    border-top: 1px solid var(--hairline);
+    padding-block: 5.5rem;
   }
 
-  .directory-header {
-    text-align: center;
-    max-width: 44rem;
-    margin: 0 auto 3.5rem;
+  .chapter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 3.5rem;
   }
 
-  .section-eyebrow {
-    color: var(--secondary);
+  .chapter-num {
+    color: var(--terracotta);
   }
 
-  .section-headline {
-    font-size: clamp(2rem, 3.2vw, 2.65rem);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-    color: var(--on-surface);
-    margin-top: 0.65rem;
+  .chapter-meta {
+    color: var(--ink-muted);
   }
 
-  .section-copy {
-    color: var(--on-surface-variant);
-    margin-top: 1rem;
-    line-height: 1.7;
-  }
-
-  .directory-grid {
+  .directory-intro {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
   }
 
-  .portal-card {
-    background-color: var(--surface-container-low);
-    border: 1px solid rgba(217, 194, 187, 0.42);
-    border-radius: var(--radius-2xl);
-    padding: 1.65rem;
-    display: flex;
-    flex-direction: column;
+  .directory-headline {
+    font-size: clamp(2.35rem, 4.1vw, 3.65rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .directory-headline em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .directory-copy {
+    color: var(--ink-soft);
+    line-height: 1.75;
+    max-width: 28rem;
+  }
+
+  .index-list {
+    list-style: none;
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  .index-item {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .index-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    grid-template-areas:
+      'num title arrow'
+      'num cat arrow'
+      'num desc arrow';
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    padding: 1.75rem 0.75rem;
     transition:
-      background-color 0.25s var(--ease-soft),
-      border-color 0.25s var(--ease-soft),
-      transform 0.3s var(--ease-editorial);
+      background-color 0.35s var(--ease-soft),
+      padding-inline 0.4s var(--ease-atelier);
   }
 
-  .portal-card:hover {
-    background-color: var(--surface-container);
-    border-color: rgba(125, 61, 41, 0.35);
-    transform: translateY(-2px);
+  .index-row:hover {
+    background-color: var(--paper-bright);
+    padding-inline: 1.5rem;
   }
 
-  .portal-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.15rem;
+  .row-num {
+    grid-area: num;
+    color: var(--sage);
   }
 
-  .portal-category {
-    color: var(--on-surface-variant);
+  .row-title {
+    grid-area: title;
+    font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+    transition: color 0.3s var(--ease-soft);
   }
 
-  .portal-arrow {
-    width: 1.2rem;
-    height: 1.2rem;
-    color: var(--outline);
-    transition:
-      color 0.25s var(--ease-soft),
-      transform 0.28s var(--ease-editorial);
+  .index-row:hover .row-title {
+    color: var(--terracotta);
   }
 
-  .portal-card:hover .portal-arrow {
-    color: var(--primary);
-    transform: translate(3px, -3px);
+  .row-cat {
+    grid-area: cat;
+    color: var(--ink-muted);
+    font-size: 0.65rem;
   }
 
-  .portal-title {
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--on-surface);
-    transition: color 0.25s var(--ease-soft);
-  }
-
-  .portal-card:hover .portal-title {
-    color: var(--primary);
-  }
-
-  .portal-desc {
-    font-size: 0.875rem;
+  .row-desc {
+    grid-area: desc;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
     line-height: 1.55;
-    color: var(--on-surface-variant);
-    margin-top: 0.5rem;
   }
 
-  @media (min-width: 640px) {
-    .directory-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .row-arrow {
+    grid-area: arrow;
+    align-self: center;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--ink-muted);
+    transition:
+      transform 0.4s var(--ease-atelier),
+      color 0.3s var(--ease-soft);
+  }
+
+  .index-row:hover .row-arrow {
+    color: var(--terracotta);
+    transform: translate(5px, -4px);
   }
 
   @media (min-width: 768px) {
     .directory-section {
-      padding-block: 6rem;
+      padding-block: 7.5rem;
+    }
+
+    .directory-intro {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3rem;
     }
   }
 
   @media (min-width: 1024px) {
-    .directory-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .index-row {
+      grid-template-columns:
+        3.5rem minmax(14rem, 1.15fr) minmax(10rem, 0.75fr) minmax(16rem, 1.5fr)
+        2rem;
+      grid-template-areas: 'num title cat desc arrow';
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem 1rem;
+    }
+
+    .index-row:hover {
+      padding-inline: 1.75rem;
     }
   }
 </style>

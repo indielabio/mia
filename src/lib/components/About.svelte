@@ -14,7 +14,7 @@
           }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12 }
     );
 
     if (sectionRef) {
@@ -26,31 +26,36 @@
 </script>
 
 <section id="about" class="about-section" bind:this={sectionRef}>
-  <div class="editorial-container">
-    <div class="about-grid reveal" class:visible>
-      <div class="portrait-column">
-        <figure class="portrait-card">
-          <div class="portrait-frame">
+  <div class="atelier-wrap">
+    <div class="chapter-bar reveal" class:visible>
+      <span class="micro-label chapter-num">01 / The Founder</span>
+      <span class="micro-label chapter-meta">{site.brand.fullName}</span>
+    </div>
+
+    <div class="about-grid">
+      <figure class="portrait-col reveal" class:visible>
+        <div class="portrait-stage">
+          <div class="portrait-offset-rule" aria-hidden="true"></div>
+          <div class="portrait-viewport">
             <img
               src="/images/headshot.jpg"
               alt="Portrait of Mia Dessesaure, LCSW"
-              class="portrait-image"
+              class="portrait-img"
             />
           </div>
-          <figcaption class="portrait-caption">
-            <span class="caption-name font-serif">{site.brand.fullName}</span>
-            <span class="caption-meta label-caps">Founder · Psychotherapist · Author</span>
-          </figcaption>
-        </figure>
-      </div>
+        </div>
+        <figcaption class="portrait-caption">
+          <span class="micro-label">Plate 02 — Mia Dessesaure, LCSW</span>
+          <span class="micro-label caption-muted">Founder · Author</span>
+        </figcaption>
+      </figure>
 
-      <div class="bio-column">
-        <span class="label-caps section-eyebrow">About the Founder</span>
-        <h2 class="section-headline font-serif">
-          A grounded, nonjudgmental space where you feel genuinely seen.
+      <div class="bio-col reveal reveal-delay-1" class:visible>
+        <h2 class="bio-headline font-serif">
+          A quiet, nonjudgmental room where you feel <em>genuinely seen.</em>
         </h2>
 
-        <blockquote class="editorial-quote font-serif">
+        <blockquote class="mission-quote font-serif">
           “My mission is to provide a safe, nonjudgmental space where you can feel seen and
           supported—so we can work together toward clarity, balance, and a more peaceful version of
           yourself.”
@@ -71,33 +76,25 @@
           </p>
         </div>
 
-        <dl class="credentials-ledger">
-          <div class="ledger-item">
+        <dl class="credential-strip">
+          <div>
             <dt class="font-serif">LCSW</dt>
-            <dd>New York State Licensed Clinical Social Worker</dd>
+            <dd class="micro-label">New York State Licensed</dd>
           </div>
-          <div class="ledger-item">
+          <div>
             <dt class="font-serif">7+ Years</dt>
-            <dd>Dedicated Individual &amp; Relational Practice</dd>
+            <dd class="micro-label">Clinical Experience</dd>
           </div>
-          <div class="ledger-item">
+          <div>
             <dt class="font-serif">Integrative</dt>
-            <dd>Psychodynamic, Somatic, CBT &amp; Mindfulness</dd>
+            <dd class="micro-label">Relational · CBT · Somatic</dd>
           </div>
         </dl>
 
-        <div class="bio-footer">
-          <a href="#contact" class="text-link">
-            <span>Schedule a complimentary introductory call</span>
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              aria-hidden="true"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m0 0-4-4m4 4-4 4" />
-            </svg>
+        <div class="bio-action">
+          <a href="#contact" class="atelier-link">
+            <span>Schedule an introductory call</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -108,179 +105,164 @@
 <style>
   .about-section {
     width: 100%;
-    background-color: var(--surface-container-low);
-    border-top: 1px solid rgba(217, 194, 187, 0.35);
-    border-bottom: 1px solid rgba(217, 194, 187, 0.35);
-    padding-block: 5rem;
+    background-color: var(--paper-warm);
+    padding-block: 5.5rem;
+  }
+
+  .chapter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 3.5rem;
+  }
+
+  .chapter-num {
+    color: var(--terracotta);
+  }
+
+  .chapter-meta {
+    color: var(--ink-muted);
   }
 
   .about-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: center;
+    gap: 3.5rem;
+    align-items: start;
   }
 
-  .portrait-column {
-    display: flex;
-    justify-content: center;
-  }
-
-  .portrait-card {
+  .portrait-col {
     width: 100%;
-    max-width: 26rem;
-    background-color: var(--surface-container-lowest);
-    border: 1px solid rgba(217, 194, 187, 0.55);
-    border-radius: var(--radius-2xl);
-    padding: 0.875rem;
-    box-shadow: var(--shadow-card);
+    max-width: 28rem;
   }
 
-  .portrait-frame {
-    border-radius: var(--radius-xl);
+  .portrait-stage {
+    position: relative;
+  }
+
+  .portrait-offset-rule {
+    position: absolute;
+    inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+    border: 1px solid rgba(138, 66, 43, 0.28);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .portrait-viewport {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 4 / 4.85;
     overflow: hidden;
-    background-color: var(--surface-container);
-    aspect-ratio: 4 / 4.65;
+    background-color: var(--paper-stone);
+    border-radius: 3px;
   }
 
-  .portrait-image {
+  .portrait-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 12%;
-    transform: scale(1.04);
+    transform: scale(1.05);
     transform-origin: top center;
   }
 
   .portrait-caption {
     display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 1.15rem 0.5rem 0.45rem;
-    text-align: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1.65rem;
+    color: var(--ink-soft);
   }
 
-  .caption-name {
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--on-surface);
-    line-height: 1.3;
+  .caption-muted {
+    color: var(--ink-muted);
   }
 
-  .caption-meta {
-    color: var(--secondary);
-    font-size: 0.68rem;
-  }
-
-  .bio-column {
+  .bio-col {
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
+    gap: 2rem;
   }
 
-  .section-eyebrow {
-    color: var(--secondary);
+  .bio-headline {
+    font-size: clamp(2.35rem, 4.2vw, 3.85rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
   }
 
-  .section-headline {
-    font-size: clamp(2rem, 3.4vw, 2.85rem);
-    font-weight: 400;
-    line-height: 1.18;
-    letter-spacing: -0.015em;
-    color: var(--on-surface);
-  }
-
-  .editorial-quote {
-    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  .bio-headline em {
     font-style: italic;
-    line-height: 1.55;
-    color: var(--on-surface);
-    padding-left: 1.25rem;
-    border-left: 2px solid var(--primary-container);
-    max-width: 40rem;
+    color: var(--terracotta);
+  }
+
+  .mission-quote {
+    font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.48;
+    color: var(--ink);
+    padding-left: 1.5rem;
+    border-left: 1.5px solid var(--terracotta);
+    max-width: 38rem;
   }
 
   .bio-prose {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    color: var(--on-surface-variant);
-    max-width: 40rem;
-    line-height: 1.75;
+    gap: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 37rem;
+    line-height: 1.82;
   }
 
-  .credentials-ledger {
+  .credential-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
-    gap: 1.25rem;
-    padding-block: 1.5rem;
-    margin-top: 0.25rem;
-    border-top: 1px solid rgba(217, 194, 187, 0.5);
-    border-bottom: 1px solid rgba(217, 194, 187, 0.5);
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 1.5rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
   }
 
-  .ledger-item dt {
-    font-size: 1.35rem;
-    font-weight: 500;
-    color: var(--primary);
-    line-height: 1.3;
-    margin-bottom: 0.25rem;
+  .credential-strip dt {
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--terracotta);
+    margin-bottom: 0.4rem;
   }
 
-  .ledger-item dd {
+  .credential-strip dd {
     margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.45;
-    color: var(--on-surface-variant);
+    color: var(--ink-muted);
+    font-size: 0.65rem;
   }
 
-  .bio-footer {
+  .bio-action {
     padding-top: 0.25rem;
-  }
-
-  .text-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.925rem;
-    font-weight: 500;
-    color: var(--primary);
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid rgba(125, 61, 41, 0.35);
-    transition:
-      border-color 0.25s var(--ease-soft),
-      color 0.25s var(--ease-soft);
-  }
-
-  .text-link svg {
-    width: 1.1rem;
-    height: 1.1rem;
-    transition: transform 0.28s var(--ease-editorial);
-  }
-
-  .text-link:hover {
-    color: var(--primary-container);
-    border-bottom-color: var(--primary-container);
-  }
-
-  .text-link:hover svg {
-    transform: translateX(4px);
   }
 
   @media (min-width: 768px) {
     .about-section {
-      padding-block: 6.5rem;
+      padding-block: 7.5rem;
+    }
+
+    .chapter-bar {
+      margin-bottom: 4.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .about-grid {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 4.5rem;
-    }
-
-    .portrait-column {
-      justify-content: flex-start;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6.5fr);
+      gap: 6rem;
+      align-items: center;
     }
   }
 </style>

@@ -35,45 +35,63 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <section id="book" class="book-section" bind:this={sectionRef}>
-  <div class="editorial-container">
-    <div class="book-card reveal" class:visible>
-      <div class="book-grid">
-        <div class="book-visual">
-          <div class="book-frame">
-            <img
-              src="/images/book-cover.jpg"
-              alt="Stop Losing Yourself in Love: The Relationship Recovery & Self-Trust Toolkit by Mia Dessesaure, LCSW"
-              class="book-image"
-            />
-          </div>
+  <div class="atelier-wrap">
+    <div class="chapter-bar reveal" class:visible>
+      <span class="micro-label chapter-num">03 / {site.book.eyebrow}</span>
+      <span class="micro-label chapter-meta">{site.book.isbn}</span>
+    </div>
+
+    <div class="book-spread">
+      <figure class="book-plate reveal" class:visible>
+        <div class="plate-frame">
+          <img
+            src="/images/book-cover.jpg"
+            alt="Stop Losing Yourself in Love: The Relationship Recovery & Self-Trust Toolkit by Mia Dessesaure, LCSW on travertine pedestal"
+            class="plate-img"
+          />
+        </div>
+        <figcaption class="plate-caption">
+          <span class="micro-label">Plate 03 — Published Edition</span>
+          <span class="micro-label caption-dim">{site.brand.fullName}</span>
+        </figcaption>
+      </figure>
+
+      <div class="book-editorial reveal reveal-delay-1" class:visible>
+        <div class="book-title-group">
+          <h2 class="book-title font-serif">
+            Stop Losing Yourself <em class="nowrap">in Love</em>
+          </h2>
+          <p class="book-subtitle micro-label">{site.book.subtitle}</p>
         </div>
 
-        <div class="book-copy">
-          <span class="label-caps book-eyebrow">{site.book.eyebrow}</span>
-          <div>
-            <h2 class="book-title font-serif">{site.book.title}</h2>
-            <p class="book-subtitle">{site.book.subtitle}</p>
-          </div>
-          <p class="book-quote font-serif">{site.book.quote}</p>
-          <p class="book-summary">{site.book.summary}</p>
+        <blockquote class="book-quote font-serif">{site.book.quote}</blockquote>
 
-          <div class="book-actions">
-            <a
-              href={site.links.amazonBook}
-              class="pill-btn pill-btn-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Purchase on Amazon
-            </a>
-            <button
-              type="button"
-              class="pill-btn pill-btn-outline"
-              onclick={() => (excerptOpen = true)}
-            >
-              Inside the Toolkit
-            </button>
+        <p class="book-summary">{site.book.summary}</p>
+
+        <dl class="book-specs">
+          <div>
+            <dt class="micro-label">Format</dt>
+            <dd>Therapist-Informed Workbook &amp; Toolkit</dd>
           </div>
+          <div>
+            <dt class="micro-label">Focus</dt>
+            <dd>Boundaries, Self-Trust &amp; Relationship Recovery</dd>
+          </div>
+        </dl>
+
+        <div class="book-actions">
+          <a
+            href={site.links.amazonBook}
+            class="atelier-btn atelier-btn-ink"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Order on Amazon
+          </a>
+          <button type="button" class="atelier-link" onclick={() => (excerptOpen = true)}>
+            <span>Read Inside the Toolkit</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
     </div>
@@ -85,7 +103,7 @@
     <button
       type="button"
       class="modal-backdrop"
-      aria-label="Close chapter excerpt"
+      aria-label="Close book preview"
       onclick={() => (excerptOpen = false)}
     ></button>
     <div
@@ -96,19 +114,17 @@
     >
       <div class="modal-header">
         <div>
-          <span class="label-caps modal-eyebrow">{site.book.excerptTitle}</span>
+          <span class="micro-label modal-eyebrow">{site.book.excerptTitle}</span>
           <h3 id="excerpt-modal-title" class="modal-title font-serif">{site.book.title}</h3>
           <p class="modal-subtitle">{site.book.subtitle}</p>
         </div>
         <button
           type="button"
           class="modal-close"
-          aria-label="Close excerpt dialog"
+          aria-label="Close dialog"
           onclick={() => (excerptOpen = false)}
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-          </svg>
+          ×
         </button>
       </div>
 
@@ -119,14 +135,14 @@
       </div>
 
       <div class="modal-footer">
-        <span class="modal-byline label-caps">— {site.brand.fullName}</span>
+        <span class="modal-byline micro-label">{site.book.isbn}</span>
         <a
           href={site.links.amazonBook}
-          class="pill-btn pill-btn-primary"
+          class="atelier-btn atelier-btn-terracotta"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Purchase on Amazon
+          Order on Amazon
         </a>
       </div>
     </div>
@@ -136,95 +152,151 @@
 <style>
   .book-section {
     width: 100%;
-    background-color: var(--surface);
-    padding-block: 2rem 5.5rem;
+    background-color: var(--paper);
+    padding-block: 6rem;
   }
 
-  .book-card {
-    background-color: var(--surface-container);
-    border: 1px solid rgba(217, 194, 187, 0.5);
-    border-radius: var(--radius-3xl);
-    padding: 2rem;
+  .chapter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 3.75rem;
   }
 
-  .book-grid {
+  .chapter-num {
+    color: var(--terracotta);
+  }
+
+  .chapter-meta {
+    color: var(--ink-muted);
+  }
+
+  .book-spread {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2.75rem;
+    gap: 3.5rem;
     align-items: center;
   }
 
-  .book-visual {
+  .book-plate {
     display: flex;
-    justify-content: center;
-  }
-
-  .book-frame {
+    flex-direction: column;
+    gap: 0.85rem;
     width: 100%;
-    max-width: 23rem;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    background-color: var(--surface);
-    box-shadow: var(--shadow-editorial);
+    max-width: 31rem;
   }
 
-  .book-image {
+  .plate-frame {
+    overflow: hidden;
+    background-color: var(--paper-stone);
+    border-radius: 3px;
+    border: 1px solid var(--hairline);
+  }
+
+  .plate-img {
     width: 100%;
     height: auto;
     object-fit: cover;
+    transition: transform 0.9s var(--ease-atelier);
   }
 
-  .book-copy {
+  .book-plate:hover .plate-img {
+    transform: scale(1.025);
+  }
+
+  .plate-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--ink-soft);
+  }
+
+  .caption-dim {
+    color: var(--ink-muted);
+  }
+
+  .book-editorial {
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
-  }
-
-  .book-eyebrow {
-    color: var(--primary);
+    gap: 2rem;
   }
 
   .book-title {
-    font-size: clamp(2.1rem, 3.8vw, 3.15rem);
-    font-weight: 400;
-    line-height: 1.14;
-    letter-spacing: -0.015em;
-    color: var(--on-surface);
+    font-size: clamp(2.6rem, 4.8vw, 4.35rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .book-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .nowrap {
+    white-space: nowrap;
   }
 
   .book-subtitle {
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: var(--secondary);
-    margin-top: 0.45rem;
+    color: var(--sage);
+    margin-top: 1rem;
   }
 
   .book-quote {
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
     font-style: italic;
-    line-height: 1.55;
-    color: var(--on-surface-variant);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink);
+    padding-left: 1.4rem;
+    border-left: 1.5px solid var(--terracotta);
   }
 
   .book-summary {
-    color: var(--on-surface-variant);
-    line-height: 1.75;
-    max-width: 39rem;
+    color: var(--ink-soft);
+    line-height: 1.82;
+    max-width: 36rem;
+  }
+
+  .book-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .book-specs dt {
+    color: var(--ink-muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .book-specs dd {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink);
   }
 
   .book-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
-    padding-top: 0.35rem;
+    gap: 1.5rem 2.25rem;
+    padding-top: 0.25rem;
   }
 
-  /* Excerpt Modal */
+  /* Modal */
   .modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 60;
+    z-index: 70;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -234,7 +306,7 @@
   .modal-backdrop {
     position: absolute;
     inset: 0;
-    background-color: rgba(29, 27, 24, 0.42);
+    background-color: rgba(26, 23, 20, 0.5);
     backdrop-filter: blur(6px);
   }
 
@@ -242,76 +314,75 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 38rem;
+    max-width: 40rem;
     max-height: 85vh;
     overflow-y: auto;
-    background-color: var(--surface);
-    border: 1px solid rgba(217, 194, 187, 0.65);
-    border-radius: var(--radius-2xl);
-    padding: 2.25rem;
-    box-shadow: var(--shadow-ambient);
+    background-color: var(--paper-bright);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 3px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-float);
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   .modal-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid rgba(217, 194, 187, 0.45);
+    gap: 1.25rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--hairline);
   }
 
   .modal-eyebrow {
-    color: var(--secondary);
+    color: var(--terracotta);
   }
 
   .modal-title {
-    font-size: 1.75rem;
+    font-size: 2.15rem;
     font-weight: 400;
-    color: var(--on-surface);
-    margin-top: 0.35rem;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-top: 0.45rem;
   }
 
   .modal-subtitle {
-    font-size: 0.875rem;
-    color: var(--on-surface-variant);
-    margin-top: 0.2rem;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-top: 0.3rem;
   }
 
   .modal-close {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 9999px;
-    border: 1px solid rgba(217, 194, 187, 0.6);
+    border: 1px solid var(--hairline-strong);
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--on-surface-variant);
+    color: var(--ink-soft);
     flex-shrink: 0;
     transition:
-      background-color 0.2s var(--ease-soft),
-      color 0.2s var(--ease-soft);
+      background-color 0.25s var(--ease-soft),
+      color 0.25s var(--ease-soft);
   }
 
   .modal-close:hover {
-    background-color: var(--surface-container);
-    color: var(--on-surface);
-  }
-
-  .modal-close svg {
-    width: 1.15rem;
-    height: 1.15rem;
+    background-color: var(--ink);
+    color: var(--paper-bright);
   }
 
   .modal-body {
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    color: var(--on-surface-variant);
-    line-height: 1.8;
+    color: var(--ink-soft);
+    line-height: 1.85;
   }
 
   .modal-footer {
@@ -320,32 +391,28 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(217, 194, 187, 0.45);
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--hairline);
   }
 
   .modal-byline {
-    color: var(--secondary);
+    color: var(--sage);
   }
 
   @media (min-width: 768px) {
     .book-section {
-      padding-block: 3rem 6.5rem;
+      padding-block: 8rem;
     }
 
-    .book-card {
-      padding: 3.5rem;
+    .chapter-bar {
+      margin-bottom: 4.5rem;
     }
   }
 
   @media (min-width: 1024px) {
-    .book-card {
-      padding: 4rem;
-    }
-
-    .book-grid {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 3.5rem;
+    .book-spread {
+      grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+      gap: 5.5rem;
     }
   }
 </style>
