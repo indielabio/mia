@@ -161,14 +161,11 @@
 
   .book-frame {
     width: 100%;
-    max-width: 19.5rem;
-    border-radius: 0.35rem 0.75rem 0.75rem 0.35rem;
+    max-width: 23rem;
+    border-radius: var(--radius-xl);
     overflow: hidden;
     background-color: var(--surface);
-    border: 1px solid rgba(29, 27, 24, 0.1);
-    box-shadow:
-      -6px 14px 32px -10px rgba(29, 27, 24, 0.24),
-      0 2px 6px rgba(29, 27, 24, 0.08);
+    box-shadow: var(--shadow-editorial);
   }
 
   .book-image {
