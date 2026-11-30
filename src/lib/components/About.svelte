@@ -1,17 +1,20 @@
 <script lang="ts">
+  import { site } from '../site';
+
   let sectionRef: HTMLElement;
   let visible = $state(false);
 
   $effect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        for (const entry of entries) {
           if (entry.isIntersecting) {
             visible = true;
+            observer.disconnect();
           }
-        });
+        }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
 
     if (sectionRef) {
@@ -22,247 +25,262 @@
   });
 </script>
 
-<section class="about section" id="about" bind:this={sectionRef}>
-  <div class="about-container" class:visible>
-    <div class="about-image-wrapper">
-      <div class="about-image-frame">
-        <!-- Placeholder image using a gradient -->
-        <div class="about-image-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path
-              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+<section id="about" class="about-section" bind:this={sectionRef}>
+  <div class="editorial-container">
+    <div class="about-grid reveal" class:visible>
+      <div class="portrait-column">
+        <figure class="portrait-card">
+          <div class="portrait-frame">
+            <img
+              src="/images/headshot.jpg"
+              alt="Portrait of Mia Dessesaure, LCSW"
+              class="portrait-image"
             />
-          </svg>
-          <span>Secondary Image</span>
+          </div>
+          <figcaption class="portrait-caption">
+            <span class="caption-name font-serif">{site.brand.fullName}</span>
+            <span class="caption-meta label-caps">Founder · Psychotherapist · Author</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="bio-column">
+        <span class="label-caps section-eyebrow">About the Founder</span>
+        <h2 class="section-headline font-serif">
+          A grounded, nonjudgmental space where you feel genuinely seen.
+        </h2>
+
+        <blockquote class="editorial-quote font-serif">
+          “My mission is to provide a safe, nonjudgmental space where you can feel seen and
+          supported—so we can work together toward clarity, balance, and a more peaceful version of
+          yourself.”
+        </blockquote>
+
+        <div class="bio-prose">
+          <p>
+            Whether you are navigating relational anxiety, life transitions, burnout, or
+            longstanding patterns that no longer serve you, therapy with Mia Dessesaure honors both
+            your lived history and your innate capacity for wholeness.
+          </p>
+          <p>
+            Drawing on over seven years of clinical practice across New York, Mia integrates
+            psychodynamic insight, cognitive behavioral therapy (CBT), mindfulness, and
+            strength-based relational work. She meets each client with warmth and clinical rigor,
+            supporting adults, women, and couples in building enduring boundaries and emotional
+            self-possession.
+          </p>
         </div>
-      </div>
-      <!-- Decorative leaf -->
-      <div class="about-decoration">
-        <svg viewBox="0 0 100 100" fill="none">
-          <path
-            d="M50 0C50 0 20 30 20 60C20 90 50 100 50 100C50 100 80 90 80 60C80 30 50 0 50 0Z"
-            fill="var(--sage)"
-            opacity="0.2"
-          />
-          <path
-            d="M50 20V80M35 40Q50 50 65 40M35 60Q50 70 65 60"
-            stroke="var(--sage)"
-            stroke-width="1.5"
-            opacity="0.4"
-          />
-        </svg>
-      </div>
-    </div>
 
-    <div class="about-content">
-      <div class="section-label">About</div>
-      <h2>Mia Dessesaure, LCSW</h2>
+        <dl class="credentials-ledger">
+          <div class="ledger-item">
+            <dt class="font-serif">LCSW</dt>
+            <dd>New York State Licensed Clinical Social Worker</dd>
+          </div>
+          <div class="ledger-item">
+            <dt class="font-serif">7+ Years</dt>
+            <dd>Dedicated Individual &amp; Relational Practice</dd>
+          </div>
+          <div class="ledger-item">
+            <dt class="font-serif">Integrative</dt>
+            <dd>Psychodynamic, Somatic, CBT &amp; Mindfulness</dd>
+          </div>
+        </dl>
 
-      <div class="about-text">
-        <p>
-          My mission is to provide a safe, nonjudgmental space where you can feel seen and
-          supported. Whether you're struggling with anxiety, relationship challenges, or life
-          transitions, I help clients uncover their strengths and build tools for lasting change.
-          Together, we'll work toward balance, healing, and a more peaceful version of yourself.
-        </p>
-
-        <p>
-          I help clients of all ages navigate anxiety, depression, ADHD, life transitions, and
-          relational challenges. Using evidence-based approaches like CBT, mindfulness, play
-          therapy, and strength-based techniques, I guide clients to build skills, draw on their
-          strengths, and achieve meaningful, lasting change.
-        </p>
-
-        <p>
-          I understand that seeking support can feel overwhelming. I meet you where you are,
-          honoring your experiences and guiding you toward clarity, growth, and balance. Together,
-          we'll create a space where you feel heard, supported, and empowered to take meaningful
-          steps forward.
-        </p>
-      </div>
-
-      <div class="about-credentials">
-        <div class="credential">
-          <span class="credential-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path
-                d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"
-              />
+        <div class="bio-footer">
+          <a href="#contact" class="text-link">
+            <span>Schedule a complimentary introductory call</span>
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m0 0-4-4m4 4-4 4" />
             </svg>
-          </span>
-          <span>Licensed Clinical Social Worker</span>
-        </div>
-        <div class="credential">
-          <span class="credential-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path
-                d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"
-              />
-            </svg>
-          </span>
-          <span>7+ Years Experience</span>
+          </a>
         </div>
       </div>
-
-      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
     </div>
   </div>
 </section>
 
 <style>
-  .about {
-    background: var(--cream);
-    position: relative;
-    overflow: hidden;
+  .about-section {
+    width: 100%;
+    background-color: var(--surface-container-low);
+    border-top: 1px solid rgba(217, 194, 187, 0.35);
+    border-bottom: 1px solid rgba(217, 194, 187, 0.35);
+    padding-block: 5rem;
   }
 
-  .about::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--tan-light), transparent);
-  }
-
-  .about-container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 var(--space-lg);
+  .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: var(--space-2xl);
+    grid-template-columns: 1fr;
+    gap: 3rem;
     align-items: center;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s var(--ease-out-expo);
   }
 
-  .about-container.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .about-image-wrapper {
-    position: relative;
-  }
-
-  .about-image-frame {
-    border-radius: 30px;
-    overflow: hidden;
-    box-shadow: var(--shadow-medium);
-  }
-
-  .about-image-placeholder {
-    aspect-ratio: 4/5;
-    background: linear-gradient(135deg, var(--warm-gray) 0%, var(--cream) 100%);
+  .portrait-column {
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    gap: var(--space-md);
-    color: var(--charcoal-soft);
   }
 
-  .about-image-placeholder svg {
-    width: 48px;
-    height: 48px;
-    opacity: 0.5;
+  .portrait-card {
+    width: 100%;
+    max-width: 26rem;
+    background-color: var(--surface-container-lowest);
+    border: 1px solid rgba(217, 194, 187, 0.55);
+    border-radius: var(--radius-2xl);
+    padding: 0.875rem;
+    box-shadow: var(--shadow-card);
   }
 
-  .about-image-placeholder span {
-    font-size: 0.875rem;
-    opacity: 0.6;
+  .portrait-frame {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background-color: var(--surface-container);
+    aspect-ratio: 4 / 4.65;
   }
 
-  .about-decoration {
-    position: absolute;
-    bottom: -30px;
-    right: -30px;
-    width: 120px;
-    height: 120px;
-    animation: gentleFloat 6s ease-in-out infinite;
-  }
-
-  .about-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-
-  .section-label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--sage);
-  }
-
-  .about-content h2 {
-    margin-top: calc(var(--space-sm) * -1);
-  }
-
-  .about-text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
-  .about-text p {
-    color: var(--charcoal-soft);
-    line-height: 1.8;
-  }
-
-  .about-credentials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-lg);
-    padding: var(--space-lg) 0;
-    border-top: 1px solid var(--warm-gray);
-    border-bottom: 1px solid var(--warm-gray);
-  }
-
-  .credential {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-size: 0.9rem;
-    color: var(--charcoal-soft);
-  }
-
-  .credential-icon {
-    width: 24px;
-    height: 24px;
-    color: var(--terracotta);
-  }
-
-  .credential-icon svg {
+  .portrait-image {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+    transform: scale(1.04);
+    transform-origin: top center;
   }
 
-  @media (max-width: 900px) {
-    .about-container {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
+  .portrait-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.15rem 0.5rem 0.45rem;
+    text-align: center;
+  }
+
+  .caption-name {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--on-surface);
+    line-height: 1.3;
+  }
+
+  .caption-meta {
+    color: var(--secondary);
+    font-size: 0.68rem;
+  }
+
+  .bio-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .section-eyebrow {
+    color: var(--secondary);
+  }
+
+  .section-headline {
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: var(--on-surface);
+  }
+
+  .editorial-quote {
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--on-surface);
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--primary-container);
+    max-width: 40rem;
+  }
+
+  .bio-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--on-surface-variant);
+    max-width: 40rem;
+    line-height: 1.75;
+  }
+
+  .credentials-ledger {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid rgba(217, 194, 187, 0.5);
+    border-bottom: 1px solid rgba(217, 194, 187, 0.5);
+  }
+
+  .ledger-item dt {
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+  }
+
+  .ledger-item dd {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--on-surface-variant);
+  }
+
+  .bio-footer {
+    padding-top: 0.25rem;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: var(--primary);
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid rgba(125, 61, 41, 0.35);
+    transition:
+      border-color 0.25s var(--ease-soft),
+      color 0.25s var(--ease-soft);
+  }
+
+  .text-link svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    transition: transform 0.28s var(--ease-editorial);
+  }
+
+  .text-link:hover {
+    color: var(--primary-container);
+    border-bottom-color: var(--primary-container);
+  }
+
+  .text-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 768px) {
+    .about-section {
+      padding-block: 6.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4.5rem;
     }
 
-    .about-image-wrapper {
-      max-width: 400px;
-      margin: 0 auto;
-    }
-
-    .about-decoration {
-      width: 80px;
-      height: 80px;
-      bottom: -20px;
-      right: -20px;
-    }
-
-    .about-credentials {
-      flex-direction: column;
-      gap: var(--space-md);
+    .portrait-column {
+      justify-content: flex-start;
     }
   }
 </style>

@@ -21,8 +21,8 @@ Static single-page therapy website built with Svelte 5 + Vite + TypeScript.
 
 **Entry point:** `src/main.ts` mounts `App.svelte` to `#app`
 
-**Page sections** are composed in `App.svelte` from components in `src/lib/components/`:
-- Navigation, Hero, About, Gallery, Specialties, Contact
+**Page sections** are composed in `App.svelte` from components in `src/lib/components/` (backed by practice data in `src/lib/site.ts`):
+- Navigation, Hero, About, Practice, BookShowcase, Directory, ConsultationCta, Footer
 
 **Styling:** Global styles in `src/app.css`, component-scoped styles in `<style>` blocks.
 
