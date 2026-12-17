@@ -1,347 +1,336 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { site } from '../site';
+  import { startOcean } from '../ocean';
 
-  let visible = $state(false);
-  let scrollY = $state(0);
+  let canvas: HTMLCanvasElement;
+  const motionQuery =
+    typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let paused = $state(motionQuery?.matches ?? false);
+  let userToggled = false;
 
-  $effect(() => {
-    const frame = requestAnimationFrame(() => {
-      visible = true;
-    });
-    return () => cancelAnimationFrame(frame);
+  onMount(() => {
+    const stop = startOcean(canvas, () => paused);
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!userToggled) paused = e.matches;
+    };
+    motionQuery?.addEventListener('change', onChange);
+    return () => {
+      stop();
+      motionQuery?.removeEventListener('change', onChange);
+    };
   });
 
-  let parallaxOffset = $derived(Math.min(scrollY * 0.08, 48));
+  function toggle() {
+    userToggled = true;
+    paused = !paused;
+  }
+
+  const motionLabel = $derived(paused ? 'Resume waves' : 'Pause waves');
 </script>
 
-<svelte:window bind:scrollY />
-
 <section id="top" class="hero">
-  <div class="atelier-wrap">
-    <div class="masthead-bar reveal" class:visible>
-      <span class="micro-label masthead-left">
-        <span class="dot" aria-hidden="true"></span>
-        Relational &amp; Somatic Psychotherapy
-      </span>
-      <span class="micro-label masthead-right">New York City · Telehealth Across NY State</span>
-    </div>
+  <canvas bind:this={canvas} aria-hidden="true" class="ocean"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
 
-    <div class="hero-stage">
-      <div class="hero-headline-row reveal" class:visible>
-        <h1 class="hero-title font-serif">
-          Cultivating sovereignty,
-          <em>emotional depth,</em>
-          and intimate wholeness.
-        </h1>
-      </div>
-
-      <div class="hero-split">
-        <div class="hero-editorial reveal reveal-delay-1" class:visible>
-          <p class="hero-deck">
-            A quiet psychotherapy studio founded by <strong>{site.brand.fullName}</strong>.
-            Dedicated to adults, women, and couples untangling relational anxiety, rebuilding
-            self-trust, and stepping into grounded self-possession.
-          </p>
-
-          <div class="hero-actions">
-            <a
-              href={site.links.booking}
-              class="atelier-btn atelier-btn-terracotta"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Schedule Consultation
-            </a>
-            <a href="#about" class="atelier-link">
-              <span>Meet Mia</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-
-          <div class="hero-note">
-            <span class="micro-label note-label">Availability</span>
-            <p class="note-text">
-              Accepting new individual &amp; couples clients in New York. In-network insurance
-              verified seamlessly through Headway.
-            </p>
-          </div>
-        </div>
-
-        <figure class="hero-plate reveal reveal-delay-2" class:visible>
-          <div class="plate-viewport">
-            <img
-              src="/images/studio-interior.jpg"
-              alt="Sunlit travertine and linen psychotherapy studio interior"
-              class="plate-image"
-              style="transform: translateY({parallaxOffset}px) scale(1.07);"
-            />
-          </div>
-          <figcaption class="plate-caption">
-            <span class="micro-label">Plate 01 — The Consultation Studio</span>
-            <span class="micro-label caption-dim">Calm · Confidential · Intentional</span>
-          </figcaption>
-        </figure>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">{site.brand.fullName}</span>
+        <span class="brand-tag">{site.brand.tagline}</span>
+      </a>
+      <nav class="navlinks" aria-label="Primary">
+        {#each site.navLinks as link (link.href)}
+          <a href={link.href}>{link.label}</a>
+        {/each}
+      </nav>
+      <div class="header-actions">
+        <a class="navphone" href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
+        <a class="lift header-cta" href="#inquire">Book Consultation</a>
       </div>
     </div>
+  </header>
 
-    <dl class="hero-ledger reveal reveal-delay-2" class:visible>
-      <div class="ledger-cell">
-        <span class="micro-label ledger-num">01</span>
-        <div>
-          <dt class="micro-label">In-Person Studio</dt>
-          <dd>Bronx, NY 10475 &amp; Greater NYC</dd>
-        </div>
+  <div class="wrap hero-body">
+    <div class="hero-copy">
+      <h1>Cultivating sovereignty, emotional depth, and <em>quiet peace.</em></h1>
+      <p class="hero-lede">
+        Virtual relational &amp; somatic psychotherapy for adults, women, and couples across New
+        York—untangling anxiety, rebuilding self-trust, and finding balance from home.
+      </p>
+      <div class="hero-actions">
+        <a class="lift btn btn-white hero-primary" href="#inquire">Request a Consultation →</a>
+        <a
+          class="lift btn hero-secondary"
+          href={site.links.headway}
+          target="_blank"
+          rel="noopener noreferrer">Verify Insurance on Headway ↗</a
+        >
       </div>
-      <div class="ledger-cell">
-        <span class="micro-label ledger-num">02</span>
-        <div>
-          <dt class="micro-label">Virtual Practice</dt>
-          <dd>Private Telehealth Across NY State</dd>
-        </div>
-      </div>
-      <div class="ledger-cell">
-        <span class="micro-label ledger-num">03</span>
-        <div>
-          <dt class="micro-label">Credentials</dt>
-          <dd>NYS LCSW · 7+ Years Clinical Practice</dd>
-        </div>
-      </div>
-    </dl>
+      <p class="hero-note">Accepting NY online clients · Free 15-min introductory call</p>
+    </div>
   </div>
+
+  <button
+    type="button"
+    class="motion"
+    onclick={toggle}
+    aria-label={motionLabel}
+    title={motionLabel}
+  >
+    <span class="motion-dot">
+      {#if paused}
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="currentColor"
+          ><path
+            d="M2.5 1.2v7.6a.5.5 0 0 0 .76.43l6.1-3.8a.5.5 0 0 0 0-.86l-6.1-3.8a.5.5 0 0 0-.76.43z"
+          ></path></svg
+        >
+      {:else}
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="currentColor"
+          ><rect x="1.5" y="1" width="2.5" height="8" rx=".6"></rect><rect
+            x="6"
+            y="1"
+            width="2.5"
+            height="8"
+            rx=".6"
+          ></rect></svg
+        >
+      {/if}
+    </span>
+  </button>
 </section>
 
 <style>
   .hero {
-    width: 100%;
-    padding-top: calc(var(--header-height) + 1.5rem);
-    padding-bottom: 4.5rem;
-    background-color: var(--paper);
-  }
-
-  .masthead-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .masthead-left {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--terracotta);
-  }
-
-  .dot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 9999px;
-    background-color: var(--terracotta);
-  }
-
-  .masthead-right {
-    color: var(--ink-muted);
-  }
-
-  .hero-stage {
-    padding-top: 2.5rem;
-  }
-
-  .hero-headline-row {
-    max-width: 72rem;
-    margin-bottom: 2.75rem;
-  }
-
-  .hero-title {
-    font-size: clamp(2.85rem, 6.2vw, 5.75rem);
-    font-weight: 300;
-    line-height: 1.03;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-  }
-
-  .hero-title em {
-    font-style: italic;
-    font-weight: 300;
-    color: var(--terracotta);
-  }
-
-  .hero-split {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: end;
-  }
-
-  .hero-editorial {
+    position: relative;
+    min-height: 780px;
     display: flex;
     flex-direction: column;
-    gap: 2.25rem;
-    padding-bottom: 0.5rem;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #2d7db3 0%, #7ec2db 44%, #1a8e94 60%, #0d4a58 100%);
+    padding: 140px 0 96px;
   }
 
-  .hero-deck {
-    font-size: 1.05rem;
-    font-weight: 300;
-    line-height: 1.8;
-    color: var(--ink-soft);
-    max-width: 30rem;
+  .ocean {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
-  .hero-deck strong {
-    font-weight: 500;
+  .scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 72% 86% at 24% 52%,
+        rgba(9, 36, 46, 0.58) 0%,
+        rgba(9, 36, 46, 0.26) 60%,
+        rgba(9, 36, 46, 0.05) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(9, 36, 46, 0.3) 0%,
+        rgba(9, 36, 46, 0) 35%,
+        rgba(9, 36, 46, 0.36) 100%
+      );
+  }
+
+  .header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 22px 0;
+    z-index: 3;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #fff;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    text-shadow: 0 2px 12px rgba(8, 30, 40, 0.35);
+  }
+
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .brand-tag {
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 3px;
+    white-space: nowrap;
+    font-weight: 400;
+  }
+
+  .navlinks {
+    display: flex;
+    gap: 26px;
+    font-size: 14px;
+    font-weight: 400;
+    text-shadow: 0 1px 10px rgba(8, 30, 40, 0.4);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .navphone {
+    font-size: 13.5px;
+    font-weight: 400;
+    white-space: nowrap;
+    text-shadow: 0 1px 10px rgba(8, 30, 40, 0.4);
+  }
+
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #fff;
     color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(8, 30, 40, 0.2);
+  }
+
+  .hero-body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    color: #fff;
+  }
+
+  .hero-copy {
+    max-width: 640px;
+  }
+
+  h1 {
+    font-size: clamp(40px, 5.4vw, 73px);
+    font-weight: 400;
+    margin-bottom: 20px;
+    text-shadow: 0 6px 28px rgba(7, 29, 38, 0.34);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s backwards;
+  }
+
+  .hero-lede {
+    font-size: 17px;
+    font-weight: 400;
+    max-width: 530px;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 14px rgba(7, 29, 38, 0.4);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.23s backwards;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 1.5rem 2rem;
+    gap: 12px;
+    margin-bottom: 22px;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.34s backwards;
+  }
+
+  .hero-primary {
+    box-shadow: 0 14px 34px rgba(8, 32, 42, 0.26);
+  }
+
+  .hero-secondary {
+    background: rgba(11, 38, 48, 0.44);
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #fff;
   }
 
   .hero-note {
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--hairline);
-    max-width: 26rem;
-  }
-
-  .note-label {
-    color: var(--sage);
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .note-text {
-    font-size: 0.85rem;
-    line-height: 1.65;
-    color: var(--ink-muted);
-  }
-
-  .hero-plate {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  .plate-viewport {
-    position: relative;
-    overflow: hidden;
-    background-color: var(--paper-stone);
-    border-radius: 3px;
-    aspect-ratio: 16 / 11;
-  }
-
-  .plate-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    will-change: transform;
-  }
-
-  .plate-caption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem;
-    color: var(--ink-soft);
-  }
-
-  .caption-dim {
-    color: var(--ink-muted);
-  }
-
-  .hero-ledger {
-    display: grid;
-    grid-template-columns: 1fr;
-    margin-top: 4rem;
-    border-top: 1px solid var(--hairline);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .ledger-cell {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .ledger-cell:last-child {
-    border-bottom: none;
-  }
-
-  .ledger-num {
-    color: var(--sage);
-    padding-top: 0.1rem;
-  }
-
-  .ledger-cell dt {
-    color: var(--ink-muted);
-    margin-bottom: 0.35rem;
-  }
-
-  .ledger-cell dd {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 1.35rem;
+    font-size: 13.5px;
     font-weight: 400;
-    line-height: 1.25;
-    color: var(--ink);
+    text-shadow: 0 1px 10px rgba(7, 29, 38, 0.4);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s backwards;
   }
 
-  @media (min-width: 768px) {
-    .hero {
-      padding-top: calc(var(--header-height) + 2.25rem);
-      padding-bottom: 5.5rem;
-    }
-
-    .hero-ledger {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .ledger-cell {
-      padding: 1.75rem 2rem 1.75rem 0;
-      border-bottom: none;
-      border-right: 1px solid var(--hairline);
-    }
-
-    .ledger-cell:not(:first-child) {
-      padding-left: 2rem;
-    }
-
-    .ledger-cell:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .hero-stage {
-      padding-top: 3.25rem;
-    }
-
-    .hero-headline-row {
-      margin-bottom: 3.5rem;
-    }
-
-    .hero-split {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 4.5rem;
-    }
-
-    .plate-viewport {
-      aspect-ratio: 16 / 10.5;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .plate-image {
-      transform: none !important;
+    h1,
+    .hero-lede,
+    .hero-actions,
+    .hero-note {
+      animation: none;
+    }
+  }
+
+  .motion {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .motion-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(10, 38, 48, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 900px) {
+    .navlinks,
+    .navphone {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      min-height: 680px;
+      padding-top: 120px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+    }
+
+    .header-cta {
+      padding: 0 16px;
+      font-size: 12.5px;
     }
   }
 </style>
